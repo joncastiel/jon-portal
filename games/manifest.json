@@ -1,0 +1,18 @@
+{
+  "games": [
+    {
+      "id": "static_demo-asteroids",
+      "slug": "demo-asteroids",
+      "name": "Asteroide Express",
+      "description": "Desvie dos asteroides e sobreviva o máximo possível. Jogo de demonstração incluído no site estático — visível para todos os visitantes após publicação na hospedagem.",
+      "category": "Arcade",
+      "featured": true,
+      "published": true,
+      "createdAt": "2025-12-01T12:00:00.000Z",
+      "basePath": "games/demo-asteroids/",
+      "entry": "index.html",
+      "cover": "cover.svg",
+      "gallery": ["screenshot.svg"]
+    }
+  ]
+}

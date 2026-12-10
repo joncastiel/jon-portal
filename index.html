@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JON PORTAL — biblioteca de jogos no navegador, inspirada na Steam." />
+  <title>JON PORTAL</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="sidebar__brand">
+        <a href="#inicio" class="logo" data-nav="inicio">
+          <span class="logo__jon">JON</span>
+          <span class="logo__portal">PORTAL</span>
+        </a>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="#inicio" class="nav-link active" data-nav="inicio">
+          <span class="nav-link__icon" aria-hidden="true">⌂</span>
+          Início
+        </a>
+        <a href="#biblioteca" class="nav-link" data-nav="biblioteca">
+          <span class="nav-link__icon" aria-hidden="true">▤</span>
+          Biblioteca
+        </a>
+        <a href="#explorar" class="nav-link" data-nav="explorar">
+          <span class="nav-link__icon" aria-hidden="true">◎</span>
+          Explorar
+        </a>
+        <a href="#sobre" class="nav-link" data-nav="sobre">
+          <span class="nav-link__icon" aria-hidden="true">i</span>
+          Sobre
+        </a>
+        <hr class="sidebar__divider" />
+        <a href="#admin-login" class="nav-link nav-link--admin" data-nav="admin-login" id="nav-admin-entry">
+          <span class="nav-link__icon" aria-hidden="true">⚙</span>
+          USAR CONTA DE ADMINISTRADOR
+        </a>
+        <a href="#admin" class="nav-link nav-link--admin hidden" data-nav="admin" id="nav-admin-panel">
+          <span class="nav-link__icon" aria-hidden="true">✦</span>
+          Painel administrativo
+        </a>
+      </nav>
+      <button type="button" class="sidebar__toggle" id="sidebar-close" aria-label="Fechar menu">×</button>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="topbar__menu" id="sidebar-open" aria-label="Abrir menu">☰</button>
+        <form class="search-form" id="global-search-form" role="search">
+          <label class="sr-only" for="global-search">Pesquisar jogos</label>
+          <input type="search" id="global-search" class="search-form__input" placeholder="Pesquisar na loja..." autocomplete="off" />
+          <button type="submit" class="search-form__btn">Buscar</button>
+        </form>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <!-- Views injetadas por script.js -->
+      </main>
+    </div>
+  </div>
+
+  <dialog class="modal" id="confirm-modal">
+    <form method="dialog" class="modal__box">
+      <h2 class="modal__title" id="confirm-modal-title">Confirmar</h2>
+      <p class="modal__text" id="confirm-modal-text"></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="confirm-modal-cancel">Cancelar</button>
+        <button type="submit" class="btn btn--danger" id="confirm-modal-ok" value="ok">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal--wide" id="game-form-modal">
+    <form class="modal__box modal__box--scroll" id="game-form" method="dialog">
+      <h2 class="modal__title" id="game-form-title">Adicionar jogo</h2>
+      <p class="modal__hint" id="import-status"></p>
+
+      <div class="form-actions form-actions--top">
+        <button type="button" class="btn btn--accent btn--large" id="btn-select-folder">
+          Selecionar pasta do jogo
+        </button>
+        <input type="file" id="folder-input" webkitdirectory directory multiple hidden />
+        <input type="file" id="files-input" multiple hidden />
+        <input type="file" id="zip-input" accept=".zip,application/zip" hidden />
+        <button type="button" class="btn btn--ghost" id="btn-select-files">Selecionar vários arquivos</button>
+        <button type="button" class="btn btn--ghost" id="btn-select-zip">Importar ZIP</button>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Nome</span>
+        <input type="text" name="name" required class="field__input" id="game-name" />
+      </label>
+      <label class="field">
+        <span class="field__label">Descrição</span>
+        <textarea name="description" rows="4" class="field__input" id="game-description"></textarea>
+      </label>
+      <label class="field">
+        <span class="field__label">Categoria</span>
+        <input type="text" name="category" class="field__input" id="game-category" placeholder="Ex.: Ação, Puzzle, RPG" />
+      </label>
+      <label class="field">
+        <span class="field__label">Destaque na página inicial</span>
+        <input type="checkbox" name="featured" id="game-featured" />
+      </label>
+      <label class="field">
+        <span class="field__label">Capa (imagem)</span>
+        <input type="file" accept="image/*" id="game-cover-input" class="field__input" />
+      </label>
+      <div class="preview-row">
+        <div class="preview-frame-wrap">
+          <p class="field__label">Prévia do jogo</p>
+          <iframe id="game-preview-iframe" class="game-preview-iframe" title="Prévia do jogo" sandbox="allow-scripts allow-pointer-lock allow-forms" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <img id="game-cover-preview" class="cover-preview hidden" alt="Prévia da capa" width="200" height="112" />
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="game-form-close">Fechar</button>
+        <button type="button" class="btn btn--ghost" id="game-form-preview">Visualizar</button>
+        <button type="submit" class="btn btn--accent" id="game-form-save">Salvar</button>
+        <button type="button" class="btn btn--accent" id="game-form-publish">Salvar e publicar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="player-overlay hidden" id="player-overlay">
+    <header class="player-bar">
+      <span class="player-bar__title" id="player-title">Jogando</span>
+      <button type="button" class="btn btn--ghost" id="player-close">Fechar jogo</button>
+    </header>
+    <iframe id="player-iframe" class="player-iframe" title="Jogo" sandbox="allow-scripts allow-pointer-lock allow-forms allow-modals" referrerpolicy="no-referrer"></iframe>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
